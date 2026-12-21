@@ -1,7 +1,7 @@
 SET NAMES utf8mb4;
-USE skillsnest;
+USE skillnest;
 
-INSERT INTO categorie (nom, description) VALUES
+INSERT INTO categories (nom, description) VALUES
 ('Développement Web', 'HTML, CSS, JavaScript, PHP et frameworks modernes'),
 ('Data & IA', 'Analyse de données, Machine Learning et Python'),
 ('Bases de Données', 'Conception MERISE/UML, SQL, MySQL et NoSQL'),
@@ -49,3 +49,30 @@ INSERT INTO courses (
 ('Sécurité des Applications Web (OWASP)', 'Prévention des failles XSS, CSRF et injections SQL.', 'Hind Berrada', 'intermediaire', 'fr', 22, 390.00, 4.6, 0, 'brouillon', NULL, 6),
 ('Introduction aux Réseaux & TCP/IP', 'Comprendre les protocoles, DNS, HTTP et pare-feux.', 'Nadia Mansouri', 'debutant', 'ar', 14, 220.00, 4.4, 0, 'brouillon', NULL, 6),
 ('Pentesting et Audit de Sécurité', 'Méthodologies d''audit et tests d''intrusion éthiques.', 'Leila Amrani', 'avance', 'en', 32, 650.00, 4.8, 0, 'brouillon', NULL, 6);
+
+
+
+
+-- SkillNest V2
+
+INSERT INTO users (nom, email, password_hash, role) VALUES
+('Admin SkillNest', 'admin@skillnest.test', '$2y$10$X9lFUtfyykE1MPQtbbQXJORA61Ajk2HuhAHUUGPsb7lTjZodSi.H2', 'admin'),
+('Sara Benali', 'sara.benali@skillnest.test', '$2y$10$l4HDYYbEUgy2HVSR1dy4cucrK00ZKTSGgRFjGvsb4ZLDhq6RXD/3G', 'apprenant'),
+('Youssef Amrani', 'youssef.amrani@skillnest.test', '$2y$10$l4HDYYbEUgy2HVSR1dy4cucrK00ZKTSGgRFjGvsb4ZLDhq6RXD/3G', 'apprenant'),
+('Salma Idrissi', 'salma.idrissi@skillnest.test', '$2y$10$l4HDYYbEUgy2HVSR1dy4cucrK00ZKTSGgRFjGvsb4ZLDhq6RXD/3G', 'apprenant');
+
+INSERT INTO lessons (course_id, titre, contenu, ordre, duree_minutes) VALUES
+(1, 'Introduction et prérequis', 'Présentation générale du module et des outils nécessaires.', 1, 15),
+(1, 'Concepts fondamentaux', 'Découverte pas à pas des bases essentielles.', 2, 30),
+(1, 'Atelier pratique guidé', 'Mise en application complète sur un cas réel.', 3, 45),
+(2, 'Configuration de l’environnement', 'Installation et prise en main rapide.', 1, 20),
+(2, 'Architecture et bonnes pratiques', 'Organisation claire du projet et conventions.', 2, 35),
+(3, 'Modélisation relationnelle', 'Clés primaires, clés étrangères et cardinalités.', 1, 40),
+(3, 'Requêtes avancées et agrégations', 'JOIN, GROUP BY et HAVING en pratique.', 2, 50);
+
+INSERT INTO enrollments (user_id, course_id, progress, statut) VALUES
+(2, 1, 100, 'termine'),
+(2, 3, 45, 'en_cours'),
+(3, 1, 60, 'en_cours'),
+(3, 2, 0, 'en_cours'),
+(4, 3, 100, 'termine');
